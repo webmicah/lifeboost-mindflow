@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindflow Focus Coffee | Lifeboost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root {
+  --lime: #D2F06F;
+  --lime-15: rgba(210,240,111,0.15);
+  --lime-30: rgba(210,240,111,0.3);
+  --red: #FF4D4D;
+  --black: #121212;
+  --gray-1: #1A1A1A;
+  --gray-2: #374151;
+  --gray-3: #4B5563;
+  --gray-4: #6B7280;
+  --gray-5: #9CA3AF;
+  --gray-6: #E5E7EB;
+  --gray-bg: #F9FAFB;
+  --cream: #F3F4F6;
+  --gold: #C8972B;
+  --green-check: #9ab84e;
+  --font: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --section-py: clamp(2.5rem, 5vw, 4rem);
+  --container-px: clamp(1rem, 3vw, 2rem);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+  --ease: all .2s cubic-bezier(.4,0,.2,1);
+}
+
+body {
+  font-family: var(--font);
+  color: var(--black);
+  line-height: 1.5;
+  background: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+h1,h2,h3,h4{font-family:var(--font);color:var(--black);line-height:1.15}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+
+.lb-container{max-width:1150px;margin:0 auto;padding:0 var(--container-px)}
+.lb-container-narrow{max-width:760px;margin:0 auto;padding:0 var(--container-px)}
+
+/* ── ANNOUNCEMENT BAR ─────────────────────────────────────── */
+.lb-announce{
+  position:sticky;top:0;z-index:50;background:var(--black);color:#fff;
+  overflow:hidden;height:36px;display:flex;align-items:center;
+  font-size:12px;font-weight:600;letter-spacing:.03em;
+}
+.lb-announce-track{
+  display:flex;width:max-content;white-space:nowrap;
+  animation:lb-ticker 30s linear infinite;
+}
+.lb-announce-track:hover{animation-play-state:paused}
+.lb-announce-track span{padding:0 2.5rem}
+@keyframes lb-ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── HEADER ───────────────────────────────────────────────── */
+.lb-header{
+  position:sticky;top:36px;z-index:40;background:#fff;
+  border-bottom:1px solid var(--gray-6);height:56px;
+  display:flex;align-items:center;
+}
+.lb-header-inner{display:flex;align-items:center;justify-content:space-between;width:100%}
+.lb-header-center{font-size:12px;color:var(--gray-4);font-weight:600;display:none}
+.lb-header-center a{
+  display:inline-block;padding:6px 12px;border-radius:9999px;
+  border:1px solid var(--gray-6);color:var(--gray-3);
+  transition:var(--ease);margin-left:8px;
+}
+.lb-header-center a:hover{border-color:var(--lime);color:var(--black)}
+.lb-header-stars{font-size:12px;display:flex;align-items:center;gap:6px}
+.lb-header-stars .stars{color:var(--green-check);font-size:14px}
+
+/* ── HERO / BUY BOX ──────────────────────────────────────── */
+.lb-hero{background:#fff;padding:2rem 0 3.5rem}
+.lb-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+@media(max-width:900px){.lb-hero-grid{grid-template-columns:1fr;gap:2rem}}
+
+.lb-gallery-label{font-size:11px;color:var(--gray-5);margin-bottom:8px;font-weight:500}
+.lb-gallery-main{
+  position:relative;width:100%;aspect-ratio:1;background:#fff;
+  border-radius:16px;overflow:hidden;border:1px solid var(--cream);
+  box-shadow:var(--shadow-sm);
+}
+.lb-gallery-main img{width:100%;height:100%;object-fit:contain}
+.lb-gallery-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;border-radius:50%;background:#fff;
+  box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;font-size:14px;color:var(--gray-4);
+  transition:var(--ease);
+}
+.lb-gallery-nav:hover{transform:translateY(-50%) scale(1.1)}
+.lb-gallery-nav.prev{left:12px}
+.lb-gallery-nav.next{right:12px}
+.lb-gallery-nav:disabled{opacity:0;pointer-events:none}
+.lb-thumbs{display:flex;gap:8px;margin-top:8px}
+.lb-thumb{
+  width:22%;aspect-ratio:1;border-radius:12px;overflow:hidden;
+  border:2px solid var(--gray-6);background:#fff;cursor:pointer;
+  transition:var(--ease);opacity:.55;padding:4px;
+}
+.lb-thumb:hover{opacity:.9}
+.lb-thumb.active{border-color:var(--lime);opacity:1}
+.lb-thumb img{width:100%;height:100%;object-fit:contain}
+.lb-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px}
+.lb-dot{
+  height:6px;border-radius:3px;background:var(--gray-6);
+  cursor:pointer;border:none;transition:var(--ease);width:6px;
+}
+.lb-dot.active{width:20px;background:var(--black)}
+
+.lb-buybox{position:sticky;top:100px;display:flex;flex-direction:column;gap:20px}
+@media(max-width:900px){.lb-buybox{position:static}}
+.lb-buybox h1{font-size:clamp(24px,3vw,30px);font-weight:900}
+.lb-buybox h1 .subtitle{display:block;color:var(--gray-4);font-weight:700;font-size:20px;margin-top:4px}
+.lb-proof{display:flex;flex-direction:column;gap:4px}
+.lb-proof-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.lb-proof .stars{color:var(--lime);font-size:16px;-webkit-text-stroke:1px var(--green-check)}
+.lb-proof .count{color:var(--gray-5)}
+.lb-proof .bold{font-weight:700;color:var(--black)}
+.lb-proof .muted{color:var(--gray-5)}
+.lb-desc{font-size:14px;color:var(--gray-3);line-height:1.6}
+
+.lb-bundles-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-5);margin-bottom:8px}
+.lb-bundles{display:flex;gap:8px}
+.lb-bundle{
+  flex:1;padding:12px 8px;border-radius:12px;border:2px solid var(--gray-6);
+  background:#fff;text-align:center;cursor:pointer;transition:var(--ease);
+  position:relative;
+}
+.lb-bundle:hover{border-color:var(--gray-5)}
+.lb-bundle.active{border-color:var(--lime);background:var(--lime-15)}
+.lb-bundle-desc{font-size:10px;font-weight:900;text-transform:uppercase;color:var(--gray-3)}
+.lb-bundle.active .lb-bundle-desc{color:var(--black)}
+
+.lb-pricing-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--black);margin-bottom:6px}
+.lb-pricing-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lb-price-sale{font-size:44px;font-weight:900;color:var(--black);line-height:1}
+.lb-price-orig{font-size:20px;color:var(--gray-5);text-decoration:line-through}
+.lb-price-badge{
+  font-size:11px;font-weight:900;color:#fff;background:var(--red);
+  padding:4px 10px;border-radius:9999px;white-space:nowrap;
+}
+.lb-price-per{font-size:12px;color:var(--gray-5);margin-top:4px}
+
+.lb-gifts-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-5);margin-bottom:8px}
+.lb-gifts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lb-gift{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.lb-gift-img{
+  width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;
+  border:1px solid var(--cream);background:var(--gray-bg);
+  display:flex;align-items:center;justify-content:center;
+}
+.lb-gift-img img{width:100%;height:100%;object-fit:contain;padding:6px}
+.lb-gift-text{font-size:9px;line-height:1.3}
+.lb-gift-text strong{color:var(--black)}
+.lb-gift-text span{color:var(--gray-5)}
+
+.lb-cta{
+  width:100%;background:var(--lime);color:var(--black);font-weight:800;
+  font-size:18px;border:none;border-radius:9999px;padding:18px 0;
+  cursor:pointer;transition:var(--ease);display:flex;flex-direction:column;
+  align-items:center;gap:2px;box-shadow:var(--shadow-md);
+}
+.lb-cta:hover{filter:brightness(.95)}
+.lb-cta:active{transform:scale(.99)}
+.lb-cta .sub{font-size:10px;font-weight:700;opacity:.6;text-transform:uppercase;letter-spacing:.15em}
+
+.lb-sub-info{display:flex;align-items:center;gap:24px;font-size:11px;color:var(--gray-5)}
+.lb-sub-info svg{width:16px;height:16px;color:var(--gray-5);flex-shrink:0}
+.lb-sub-info span{display:flex;align-items:center;gap:6px}
+.lb-sub-note{font-size:10px;color:var(--gray-5);line-height:1.4}
+
+.lb-guarantee{display:flex;align-items:center;gap:12px;padding-top:8px;border-top:1px solid var(--cream)}
+.lb-guarantee-badge{
+  flex-shrink:0;width:60px;height:60px;border-radius:50%;
+  border:2px solid var(--lime);background:var(--lime-15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+}
+.lb-guarantee-badge .num{font-size:8px;font-weight:900;text-transform:uppercase;line-height:1.2}
+.lb-guarantee-badge .label{font-size:6px;font-weight:700;opacity:.6;text-transform:uppercase;line-height:1.2}
+.lb-guarantee-text h4{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.lb-guarantee-text p{font-size:11px;color:var(--gray-3);margin-top:2px;line-height:1.4}
+.lb-payment-icons{height:24px;object-fit:contain;margin:4px auto 0;opacity:.5}
+
+/* ── BENEFITS BANNER ──────────────────────────────────────── */
+.lb-benefits-banner{background:var(--black);color:#fff;overflow:hidden;padding:12px 0}
+.lb-benefits-track{
+  display:flex;width:max-content;white-space:nowrap;align-items:center;
+  animation:lb-ticker 30s linear infinite;
+}
+.lb-benefits-track span{
+  display:inline-flex;align-items:center;gap:12px;padding:0 16px;
+  font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;
+}
+.lb-benefits-track .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);flex-shrink:0}
+
+/* ── BENEFIT BLOCKS ───────────────────────────────────────── */
+.lb-blocks{background:#fff;padding:var(--section-py) 0}
+.lb-blocks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;text-align:center}
+@media(max-width:640px){.lb-blocks-grid{grid-template-columns:1fr}}
+.lb-block{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-block-icon{
+  width:48px;height:48px;border-radius:50%;background:var(--lime-15);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.lb-block h3{font-weight:900;font-size:15px;color:var(--gray-1)}
+.lb-block p{font-size:14px;color:var(--gray-5);line-height:1.6}
+
+/* ── REVIEWS ──────────────────────────────────────────────── */
+.lb-reviews{background:var(--gray-bg);padding:var(--section-py) 0}
+.lb-reviews-header{text-align:center;margin-bottom:2.5rem}
+.lb-reviews-header h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.lb-reviews-header h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+.lb-reviews-header .rating{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:14px}
+.lb-reviews-header .rating .stars{color:var(--gold)}
+.lb-reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:2rem}
+@media(max-width:768px){.lb-reviews-grid{grid-template-columns:1fr}}
+.lb-review{
+  background:#fff;border-radius:16px;padding:20px;border:1px solid var(--cream);
+  display:flex;flex-direction:column;gap:12px;
+}
+.lb-review-top{display:flex;align-items:center;gap:10px}
+.lb-review-avatar{
+  width:32px;height:32px;border-radius:50%;background:var(--black);color:#fff;
+  font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.lb-review-name{font-size:14px;font-weight:700}
+.lb-review-verified{font-size:10px;font-weight:600;color:var(--black);margin-top:2px}
+.lb-review-stars{margin-left:auto;color:var(--gold);font-size:12px}
+.lb-review-quote{font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:-.02em;line-height:1.3}
+.lb-review-body{font-size:12px;color:var(--gray-5);line-height:1.6;flex:1}
+
+.lb-reviews-nav{display:flex;align-items:center;justify-content:center;gap:8px}
+.lb-reviews-nav button{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--gray-6);
+  background:#fff;cursor:pointer;font-size:18px;color:var(--gray-5);
+  transition:var(--ease);display:flex;align-items:center;justify-content:center;
+}
+.lb-reviews-nav button:hover{border-color:var(--black);color:var(--black)}
+.lb-reviews-nav button:disabled{opacity:.3;pointer-events:none}
+
+/* ── INGREDIENTS DEEP ─────────────────────────────────────── */
+.lb-ingredients-deep{background:#fff;padding:var(--section-py) 0}
+.lb-ingredients-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+@media(max-width:768px){.lb-ingredients-grid{grid-template-columns:1fr}}
+.lb-ingredients-img{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--cream)}
+.lb-ingredients-img img{width:100%;height:100%;object-fit:cover}
+.lb-ingredients-content{display:flex;flex-direction:column;gap:20px;padding-top:8px}
+.lb-ingredients-content h2{font-size:clamp(28px,4vw,36px);font-weight:900}
+.lb-ingredients-content .desc{font-size:14px;color:var(--gray-5);line-height:1.6}
+.lb-caffeine-pill{
+  display:inline-block;background:var(--lime-15);color:var(--black);
+  font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;
+  padding:4px 12px;border-radius:9999px;
+}
+.lb-taste-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px}
+.lb-taste-grid h4{font-weight:700;color:var(--gray-1);margin-bottom:4px}
+.lb-taste-grid p{font-size:12px;color:var(--gray-5);line-height:1.5}
+.lb-quality-badges{display:flex;flex-direction:column;gap:10px}
+.lb-quality-badge{display:flex;align-items:flex-start;gap:12px}
+.lb-quality-badge .icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.lb-quality-badge h4{font-weight:700;font-size:14px}
+.lb-quality-badge p{font-size:12px;color:var(--gray-5);line-height:1.4}
+.lb-read-label-btn{
+  display:inline-block;border:1px solid var(--black);color:var(--black);
+  font-size:14px;font-weight:700;padding:8px 20px;border-radius:8px;
+  cursor:pointer;background:transparent;transition:var(--ease);
+}
+.lb-read-label-btn:hover{background:var(--lime-15)}
+.lb-full-ingredients{font-size:11px;color:var(--gray-5);line-height:1.5;border-top:1px solid var(--cream);padding-top:16px}
+
+/* ── INGREDIENT CARDS ─────────────────────────────────────── */
+.lb-ing-cards{background:var(--gray-bg);padding:var(--section-py) 0}
+.lb-ing-cards-header{text-align:center;margin-bottom:2.5rem}
+.lb-ing-cards-header h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.lb-ing-cards-header h2{font-size:clamp(28px,4vw,36px);font-weight:900}
+.lb-ing-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.lb-ing-cards-grid{grid-template-columns:repeat(2,1fr)}}
+.lb-ing-card{
+  background:#fff;border-radius:16px;padding:20px;border:1px solid var(--cream);
+  display:flex;flex-direction:column;gap:12px;transition:var(--ease);
+}
+.lb-ing-card:hover{box-shadow:var(--shadow-md)}
+.lb-ing-card h3{font-weight:900;font-size:16px}
+.lb-ing-card .sub{font-size:12px;font-weight:600;color:var(--black);margin-top:-4px}
+.lb-ing-card ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.lb-ing-card li{font-size:12px;color:var(--gray-5);display:flex;align-items:flex-start;gap:6px}
+.lb-ing-card li::before{content:"✓";color:var(--black);flex-shrink:0;margin-top:1px}
+.lb-ing-card .learn{font-size:12px;font-weight:600;text-decoration:underline;cursor:pointer;margin-top:auto}
+
+/* ── HOW TO USE ───────────────────────────────────────────── */
+.lb-howto{background:#fff;padding:var(--section-py) 0}
+.lb-howto-header{text-align:center;margin-bottom:3rem}
+.lb-howto-header h3{font-size:14px;font-weight:700;color:var(--gray-5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.lb-howto-header h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+.lb-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:3.5rem;text-align:center}
+@media(max-width:640px){.lb-steps{grid-template-columns:1fr}}
+.lb-step-num{font-size:48px;font-weight:900;color:var(--gray-1);line-height:1}
+.lb-step h4{font-weight:900;font-size:16px;margin-top:12px}
+.lb-step p{font-size:14px;color:var(--gray-5);margin-top:6px;line-height:1.5}
+
+.lb-video-block{
+  position:relative;width:100%;aspect-ratio:16/7;border-radius:16px;
+  overflow:hidden;background:var(--cream);margin-bottom:3.5rem;
+}
+.lb-video-block img{width:100%;height:100%;object-fit:cover}
+.lb-video-block .overlay{
+  position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.5),transparent);pointer-events:none;
+}
+.lb-video-block .text{
+  position:absolute;inset:0;display:flex;align-items:center;padding:0 40px;pointer-events:none;
+}
+.lb-video-block .text h3{font-size:clamp(20px,3vw,30px);font-weight:900;color:#fff;line-height:1.2}
+.lb-video-block .text p{font-size:14px;color:rgba(255,255,255,.75);margin-top:8px}
+
+.lb-monthly{background:var(--gray-bg);border-radius:16px;padding:2rem;border:1px solid var(--cream)}
+.lb-monthly h3{font-weight:700;font-size:16px;margin-bottom:4px}
+.lb-monthly > p{font-size:14px;color:var(--gray-5);margin-bottom:24px;line-height:1.5}
+.lb-monthly-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media(max-width:640px){.lb-monthly-grid{grid-template-columns:repeat(2,1fr)}}
+.lb-monthly-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.lb-monthly-icon{
+  width:100%;aspect-ratio:1;border-radius:12px;background:#fff;
+  border:1px solid var(--cream);display:flex;align-items:center;justify-content:center;font-size:24px;
+}
+.lb-monthly-item:last-child .lb-monthly-icon{background:var(--black)}
+.lb-monthly-item .month{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.lb-monthly-item .gift{font-size:10px;color:var(--gray-5);line-height:1.3;margin-top:2px}
+.lb-monthly .lb-cta-dark{
+  display:block;width:100%;margin-top:24px;background:var(--black);color:#fff;
+  font-weight:900;font-size:16px;padding:16px 0;border-radius:12px;text-align:center;
+  border:none;cursor:pointer;transition:var(--ease);
+}
+.lb-monthly .lb-cta-dark:hover{background:#0f0f0f}
+.lb-monthly .note{font-size:10px;color:var(--gray-5);text-align:center;margin-top:8px}
+
+/* ── VALUE STACK ──────────────────────────────────────────── */
+.lb-valuestack{background:#fff;padding:var(--section-py) 0}
+.lb-valuestack-header{text-align:center;max-width:560px;margin:0 auto 2.5rem}
+.lb-valuestack-header h3{font-weight:700;font-size:16px}
+.lb-valuestack-header h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin-top:4px}
+.lb-valuestack-header h2 .green{color:var(--green-check)}
+.lb-valuestack-header p{font-size:14px;color:var(--gray-3);margin-top:8px}
+.lb-valuestack-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+@media(max-width:768px){.lb-valuestack-grid{grid-template-columns:1fr}}
+.lb-valuestack-img{aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--gray-bg);border:1px solid var(--cream)}
+.lb-valuestack-img img{width:100%;height:100%;object-fit:cover}
+.lb-checklist-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid var(--cream);gap:12px;
+}
+.lb-checklist-left{display:flex;align-items:center;gap:10px}
+.lb-check{
+  width:20px;height:20px;border-radius:50%;background:var(--lime);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.lb-check svg{width:12px;height:12px}
+.lb-checklist-label{font-size:14px;color:var(--gray-3)}
+.lb-checklist-label.product{font-weight:900;color:var(--black)}
+.lb-checklist-value{font-size:14px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.lb-checklist-value.free{color:var(--green-check)}
+.lb-checklist-value .orig{text-decoration:line-through;color:var(--gray-5);font-weight:400;margin-right:6px}
+.lb-vs-price{margin-top:20px;margin-bottom:12px}
+.lb-vs-price .orig{font-size:20px;color:var(--gray-5);text-decoration:line-through}
+.lb-vs-price .sale{font-size:36px;font-weight:900;margin-left:12px}
+.lb-vs-pct{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+.lb-vs-trust{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:12px;font-size:12px;color:var(--gray-5)}
+
+/* ── PARTNERSHIP ──────────────────────────────────────────── */
+.lb-partnership{background:#fff;padding:var(--section-py) 0}
+.lb-partnership-header{text-align:center;margin-bottom:2rem}
+.lb-partnership-header h3{font-size:14px;font-weight:700;color:var(--gray-5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.lb-partnership-header h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+.lb-partnership-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+@media(max-width:768px){.lb-partnership-grid{grid-template-columns:1fr}}
+.lb-partnership-content{display:flex;flex-direction:column;gap:16px}
+.lb-partnership-content h3{font-weight:900;font-size:20px}
+.lb-partnership-content p{font-size:14px;color:var(--gray-5);line-height:1.6}
+.lb-partnership-cta{
+  display:inline-block;background:var(--black);color:#fff;font-weight:900;
+  font-size:14px;padding:12px 24px;border-radius:12px;transition:var(--ease);
+}
+.lb-partnership-cta:hover{background:#0f0f0f}
+.lb-partnership-img{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--cream)}
+.lb-partnership-img img{width:100%;height:100%;object-fit:contain;padding:2rem}
+
+/* ── FAQ ──────────────────────────────────────────────────── */
+.lb-faq{background:#fff;padding:var(--section-py) 0}
+.lb-faq-header{text-align:center;margin-bottom:2.5rem}
+.lb-faq-header h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.lb-faq-header h2{font-size:clamp(28px,4vw,36px);font-weight:900}
+.lb-faq-item{border-bottom:1px solid var(--lime-15)}
+.lb-faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;gap:16px;cursor:pointer;border:none;background:none;
+  font-family:var(--font);font-size:14px;font-weight:600;color:var(--gray-1);text-align:left;
+}
+.lb-faq-q svg{width:20px;height:20px;flex-shrink:0;color:var(--black);transition:transform .2s}
+.lb-faq-q.open svg{transform:rotate(180deg)}
+.lb-faq-a{font-size:14px;color:var(--gray-5);line-height:1.6;padding:0 0 16px 0;padding-right:2rem;display:none}
+.lb-faq-a.open{display:block}
+
+/* ── FINAL CTA ────────────────────────────────────────────── */
+.lb-final-cta{background:var(--gray-bg);padding:var(--section-py) 0;text-align:center}
+.lb-final-cta h3{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.lb-final-cta h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:8px}
+.lb-final-cta .desc{font-size:14px;color:var(--gray-3);margin-bottom:24px}
+.lb-final-cta .lb-cta{max-width:380px;margin:0 auto}
+.lb-final-guarantee{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:24px}
+.lb-final-guarantee .badge{
+  flex-shrink:0;width:48px;height:48px;border-radius:50%;
+  border:2px solid var(--lime);background:var(--lime-15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:7px;font-weight:900;text-transform:uppercase;text-align:center;line-height:1.2;
+}
+.lb-final-guarantee .text{font-size:12px;color:var(--gray-3);text-align:left}
+.lb-final-guarantee .text strong{color:var(--black)}
+
+/* ── TRUST FOOTER ─────────────────────────────────────────── */
+.lb-trust{background:var(--gray-bg);border-top:1px solid var(--cream);padding:2.5rem 0}
+.lb-trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+@media(max-width:640px){.lb-trust-grid{grid-template-columns:1fr}}
+.lb-trust-item .icon{font-size:28px;margin-bottom:8px}
+.lb-trust-item h4{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.lb-trust-item p{font-size:12px;color:var(--gray-5);line-height:1.5;margin-top:4px}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+.lb-footer{background:#fff;border-top:1px solid var(--cream);padding:3rem 0}
+.lb-footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+@media(max-width:640px){.lb-footer-grid{grid-template-columns:1fr 1fr}}
+.lb-footer-brand{font-weight:900;font-size:18px;letter-spacing:-.02em}
+.lb-footer-brand p{font-size:12px;color:var(--gray-5);margin-top:8px;font-weight:400;line-height:1.5}
+.lb-footer-col h4{font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.lb-footer-col ul{list-style:none}
+.lb-footer-col li{margin-bottom:8px}
+.lb-footer-col a{font-size:12px;color:var(--gray-5);transition:var(--ease)}
+.lb-footer-col a:hover{color:var(--black)}
+.lb-footer-legal{border-top:1px solid var(--cream);padding-top:24px;text-align:center;font-size:10px;color:var(--gray-5);line-height:1.5;max-width:720px;margin:0 auto}
+</style>
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="lb-announce">
+    <div class="lb-announce-track">
+      <span>🌿 FREE Morning Upgrade Kit ($95 Value) · 5 FREE Gifts · Free U.S. Shipping · Doctor-Formulated · Lab-Tested · 60-Day Guarantee</span>
+      <span>🌿 FREE Morning Upgrade Kit ($95 Value) · 5 FREE Gifts · Free U.S. Shipping · Doctor-Formulated · Lab-Tested · 60-Day Guarantee</span>
+      <span>🌿 FREE Morning Upgrade Kit ($95 Value) · 5 FREE Gifts · Free U.S. Shipping · Doctor-Formulated · Lab-Tested · 60-Day Guarantee</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="lb-header">
+    <div class="lb-container lb-header-inner">
+      <span style="font-weight:900;font-size:18px;letter-spacing:-.02em">LIFEBOOST <span style="font-size:12px;color:var(--gray-5);font-weight:600;border-left:1px solid var(--gray-6);padding-left:8px;margin-left:8px">MINDFLOW</span></span>
+      <div class="lb-header-center" id="lb-header-nav">
+        Most popular: <a href="#lb-buy">Mindflow Focus Coffee · 30 bags + Free Kit</a>
+      </div>
+      <div class="lb-header-stars">
+        <span class="stars">★★★★★</span>
+        <strong>4.8</strong>
+        <span style="color:var(--gray-5)">300+ reviews</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO / BUY BOX -->
+  <section class="lb-hero" id="lb-buy">
+    <div class="lb-container">
+      <div class="lb-hero-grid">
+
+        <!-- Gallery -->
+        <div>
+          <p class="lb-gallery-label">slide <span id="lb-slide-num">1</span> of 4</p>
+          <div class="lb-gallery-main">
+            <img id="lb-main-img" src="https://lifeboostcoffee.com/cdn/shop/files/Section_1_-_Hero_Image.jpg?v=1766085943&width=800" alt="Mindflow Focus Coffee">
+            <button class="lb-gallery-nav prev" id="lb-prev" onclick="lbSlide(-1)">‹</button>
+            <button class="lb-gallery-nav next" id="lb-next" onclick="lbSlide(1)">›</button>
+          </div>
+          <div class="lb-thumbs" id="lb-thumbs"></div>
+          <div class="lb-dots" id="lb-dots"></div>
+        </div>
+
+        <!-- Buy box -->
+        <div class="lb-buybox">
+          <h1>Mindflow Focus Coffee<span class="subtitle">+ FREE Morning Upgrade Kit</span></h1>
+
+          <div class="lb-proof">
+            <div class="lb-proof-row">
+              <span class="stars">★★★★★</span>
+              <strong>4.8</strong>
+              <span class="count">300,000+ Happy Customers</span>
+            </div>
+            <div class="lb-proof-row">
+              <span class="bold">FREE SHIPPING</span>
+              <span class="muted">Estimated arrival 3–5 days</span>
+            </div>
+          </div>
+
+          <p class="lb-desc">Mindflow is a doctor-formulated focus coffee that helps boost energy, improve mental clarity, &amp; supports cognitive performance.</p>
+
+          <!-- Bundle selector -->
+          <div>
+            <p class="lb-bundles-label">pick your serving size</p>
+            <div class="lb-bundles" id="lb-bundles"></div>
+          </div>
+
+          <!-- Pricing -->
+          <div>
+            <p class="lb-pricing-label">LIMITED TIME ONLY!</p>
+            <div class="lb-pricing-row">
+              <span class="lb-price-sale" id="lb-price"></span>
+              <span class="lb-price-orig" id="lb-orig"></span>
+              <span class="lb-price-badge" id="lb-pct"></span>
+            </div>
+            <p class="lb-price-per" id="lb-per"></p>
+          </div>
+
+          <!-- Free gifts -->
+          <div>
+            <p class="lb-gifts-label">Your Free Gifts! ($95 Value)</p>
+            <div class="lb-gifts-grid">
+              <div class="lb-gift">
+                <div class="lb-gift-img"><img src="https://lifeboostcoffee.com/cdn/shop/files/lifeboost-frother.png?v=1769764781&width=200" alt="Frother"></div>
+                <p class="lb-gift-text"><strong>FREE</strong><br><span>Frother</span></p>
+              </div>
+              <div class="lb-gift">
+                <div class="lb-gift-img"><img src="https://lifeboostcoffee.com/cdn/shop/files/lifeboost-scoop.png?v=1769764782&width=200" alt="Metal Scoop"></div>
+                <p class="lb-gift-text"><strong>FREE</strong><br><span>Metal Scoop</span></p>
+              </div>
+              <div class="lb-gift">
+                <div class="lb-gift-img"><img src="https://lifeboostcoffee.com/cdn/shop/files/brain-builders-program.png?v=1766086699&width=200" alt="Brain Builders"></div>
+                <p class="lb-gift-text"><strong>FREE</strong><br><span>Brain Builders</span></p>
+              </div>
+              <div class="lb-gift">
+                <div class="lb-gift-img"><img src="https://lifeboostcoffee.com/cdn/shop/files/habit-tracking-app.png?v=1766086724&width=200" alt="Habit App"></div>
+                <p class="lb-gift-text"><strong>FREE</strong><br><span>Habit App</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <button class="lb-cta" id="lb-cta-btn" onclick="lbAddToCart()">
+            <span id="lb-cta-text">TRY IT NOW ($64.97)</span>
+            <span class="sub">LIMITED TIME SALE</span>
+          </button>
+
+          <!-- Sub info -->
+          <div class="lb-sub-info">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v5h5M20 20v-5h-5M4 9a9 9 0 0115 0M20 15a9 9 0 01-15 0"/></svg>
+              Refill ships in 30 days
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+              Skip, Pause, or Cancel Anytime
+            </span>
+          </div>
+          <p class="lb-sub-note">3 days before your next shipment, we will email you a reminder. You can easily adjust or cancel at anytime.</p>
+
+          <!-- Guarantee -->
+          <div class="lb-guarantee">
+            <div class="lb-guarantee-badge">
+              <span class="num">60<br>DAYS</span>
+              <span class="label">Clarity<br>Guarantee</span>
+            </div>
+            <div class="lb-guarantee-text">
+              <h4>60-Day Clarity Guarantee</h4>
+              <p>If you don't love how you feel, return open or unopened bags for a 100% refund. No hassle.</p>
+            </div>
+          </div>
+
+          <img class="lb-payment-icons" src="https://lifeboostcoffee.com/cdn/shop/files/payment-methods.png?v=1766173416&width=400" alt="Secure payment" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS BANNER -->
+  <div class="lb-benefits-banner">
+    <div class="lb-benefits-track">
+      <span><span class="dot"></span>CLEAN ENERGY</span>
+      <span><span class="dot"></span>FOCUS &amp; CLARITY</span>
+      <span><span class="dot"></span>NO JITTERS</span>
+      <span><span class="dot"></span>NO CRASH</span>
+      <span><span class="dot"></span>MENTAL CLARITY</span>
+      <span><span class="dot"></span>DOCTOR-FORMULATED</span>
+      <span><span class="dot"></span>LAB TESTED</span>
+      <span><span class="dot"></span>LOW-ACID COFFEE</span>
+      <span><span class="dot"></span>CLEAN ENERGY</span>
+      <span><span class="dot"></span>FOCUS &amp; CLARITY</span>
+      <span><span class="dot"></span>NO JITTERS</span>
+      <span><span class="dot"></span>NO CRASH</span>
+      <span><span class="dot"></span>MENTAL CLARITY</span>
+      <span><span class="dot"></span>DOCTOR-FORMULATED</span>
+      <span><span class="dot"></span>LAB TESTED</span>
+      <span><span class="dot"></span>LOW-ACID COFFEE</span>
+    </div>
+  </div>
+
+  <!-- BENEFIT BLOCKS -->
+  <section class="lb-blocks">
+    <div class="lb-container">
+      <div class="lb-blocks-grid">
+        <div class="lb-block">
+          <div class="lb-block-icon">🧠</div>
+          <h3>Boosted Energy & Focus</h3>
+          <p>Supercharge your day with clinically studied nootropics and brain-boosting ingredients that provide long-lasting energy, clarity, and balance.</p>
+        </div>
+        <div class="lb-block">
+          <div class="lb-block-icon">☕</div>
+          <h3>Delicious Coffee Taste</h3>
+          <p>We took everything we love about coffee, removed what we didn't, and gave it an upgrade. Same routine, way more benefits.</p>
+        </div>
+        <div class="lb-block">
+          <div class="lb-block-icon">✨</div>
+          <h3>No Jitters, No Coffee Bloat</h3>
+          <p>Gentle on the nervous and digestive systems so you can enjoy coffee without compromises like jitters and digestive pain.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="lb-reviews">
+    <div class="lb-container">
+      <div class="lb-reviews-header">
+        <h3>Taste? Feelings? Results?</h3>
+        <h2>Real Talk, Real Customers</h2>
+        <div class="rating"><span class="stars">★★★★★</span> <strong>100,000+ Reviews</strong></div>
+      </div>
+      <div class="lb-reviews-grid" id="lb-reviews-grid"></div>
+      <div class="lb-reviews-nav">
+        <button id="lb-rev-prev" onclick="lbReviewNav(-1)">‹</button>
+        <button id="lb-rev-next" onclick="lbReviewNav(1)">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INGREDIENTS DEEP -->
+  <section class="lb-ingredients-deep">
+    <div class="lb-container">
+      <div class="lb-ingredients-grid">
+        <div class="lb-ingredients-img">
+          <img src="https://lifeboostcoffee.com/cdn/shop/files/Section_1_-_Hero_Image.jpg?v=1766085943&width=800" alt="Mindflow lifestyle">
+        </div>
+        <div class="lb-ingredients-content">
+          <h2>Stay Focused &amp;<br>Jitter-Free</h2>
+          <p class="desc">We took everything we loved about coffee, removed what we didn't, and added in targeted nootropics and adaptogens to optimize your body and mind.</p>
+          <span class="lb-caffeine-pill">50mg caffeine</span>
+          <div class="lb-taste-grid">
+            <div><h4>Taste</h4><p>Rich, smooth coffee with earthy depth and chocolatey notes</p></div>
+            <div><h4>Feeling</h4><p>Clear, calm, energized focus. Boost your productivity and feel ready to take on the world.</p></div>
+          </div>
+          <div class="lb-quality-badges">
+            <div class="lb-quality-badge"><span class="icon">🧪</span><div><h4>Lab Tested</h4><p>We test for heavy metals, allergens, mycotoxins and mold.</p></div></div>
+            <div class="lb-quality-badge"><span class="icon">🍄</span><div><h4>Dual-Extracted</h4><p>Increases bioavailability of active compounds and nootropics.</p></div></div>
+            <div class="lb-quality-badge"><span class="icon">🚫</span><div><h4>No B.S.</h4><p>No starch, fillers, or cheap mycelium powder like competitors use.</p></div></div>
+          </div>
+          <button class="lb-read-label-btn">Read The Label</button>
+          <p class="lb-full-ingredients"><strong>Full Ingredient List: </strong><strong>Proprietary Mindflow Blend, Lion's Mane Fruiting Body Extract, Chaga Fruiting Body Extract, CognatiQ® (Coffee Fruit Extract), Alpha-GPC, ElectroPrime Electrolyte Blend.</strong> Other Ingredients: <strong>None.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INGREDIENT CARDS -->
+  <section class="lb-ing-cards">
+    <div class="lb-container">
+      <div class="lb-ing-cards-header">
+        <h3>It's What's Inside</h3>
+        <h2>That Counts</h2>
+      </div>
+      <div class="lb-ing-cards-grid">
+        <div class="lb-ing-card"><h3>CognatiQ®</h3><p class="sub">Coffee Fruit Extract</p><ul><li>Clinically studied nootropic</li><li>Increases BDNF by 143%</li><li>Boosts focus &amp; memory</li></ul><p class="learn">Learn More</p></div>
+        <div class="lb-ing-card"><h3>Alpha-GPC</h3><p class="sub">Choline Precursor</p><ul><li>Boosts acetylcholine</li><li>Improves mental focus</li><li>Supports cognitive function</li></ul><p class="learn">Learn More</p></div>
+        <div class="lb-ing-card"><h3>Lion's Mane</h3><p class="sub">100% Fruiting Body</p><ul><li>Supports nerve regeneration</li><li>Boosts gut health</li><li>Enhances cognitive function</li></ul><p class="learn">Learn More</p></div>
+        <div class="lb-ing-card"><h3>Chaga</h3><p class="sub">100% Fruiting Body</p><ul><li>Boosts immunity &amp; recovery</li><li>Double extracted</li><li>Natural antioxidant</li></ul><p class="learn">Learn More</p></div>
+        <div class="lb-ing-card"><h3>ElectroPrime</h3><p class="sub">Electrolyte Blend</p><ul><li>Supports hydration</li><li>No artificial flavors</li><li>Clean energy support</li></ul><p class="learn">Learn More</p></div>
+        <div class="lb-ing-card"><h3>Nothing Else!</h3><p class="sub">You read that right.</p><ul><li>No fillers</li><li>No artificial sweeteners</li><li>No heavy metals or pesticides</li></ul><p class="learn">Learn More</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="lb-howto">
+    <div class="lb-container">
+      <div class="lb-howto-header">
+        <h3>Your morning routine,</h3>
+        <h2>Made Easy</h2>
+      </div>
+      <div class="lb-steps">
+        <div class="lb-step"><span class="lb-step-num">1</span><h4>Scoop</h4><p>Add one scoop of Mindflow Focus Coffee to your cup and add hot or cold water (4–8oz).</p></div>
+        <div class="lb-step"><span class="lb-step-num">2</span><h4>Mix it up</h4><p>Froth it up with your rechargeable frother for about 10–15 seconds for a creamy finish.</p></div>
+        <div class="lb-step"><span class="lb-step-num">3</span><h4>Customize</h4><p>Add your favorite milk, ice, or sweetener if your sexy self desires.</p></div>
+      </div>
+      <div class="lb-video-block">
+        <img src="https://lifeboostcoffee.com/cdn/shop/files/Section_1_-_Hero_Image.jpg?v=1766085943&width=1200" alt="Mindflow morning routine">
+        <div class="overlay"></div>
+        <div class="text"><div><h3>Ready in<br>under 60 seconds.</h3><p>Same ritual, way more benefits.</p></div></div>
+      </div>
+      <div class="lb-monthly">
+        <h3>Free Gifts Throughout the Year</h3>
+        <p>As a way to show our love to our subscribers, you will get gifts throughout the year from us totally for <strong>free</strong> with your order!</p>
+        <div class="lb-monthly-grid">
+          <div class="lb-monthly-item"><div class="lb-monthly-icon">🧪</div><p class="month">Month 2</p><p class="gift">FREE Glass Storage Vessel</p></div>
+          <div class="lb-monthly-item"><div class="lb-monthly-icon">🥤</div><p class="month">Month 3</p><p class="gift">FREE Yeti-Inspired 16oz Tumbler</p></div>
+          <div class="lb-monthly-item"><div class="lb-monthly-icon">✈️</div><p class="month">Month 4</p><p class="gift">FREE 5 Travel Packs</p></div>
+          <div class="lb-monthly-item"><div class="lb-monthly-icon">🥛</div><p class="month">Month 5</p><p class="gift">FREE 16oz Mushroom Glass</p></div>
+          <div class="lb-monthly-item"><div class="lb-monthly-icon">🎁</div><p class="month">More</p><p class="gift">More surprise gifts!</p></div>
+        </div>
+        <a href="#lb-buy" class="lb-cta-dark">Continue To Checkout</a>
+        <p class="note">*gift order may change due to stock availability</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE STACK -->
+  <section class="lb-valuestack">
+    <div class="lb-container">
+      <div class="lb-valuestack-header">
+        <h3>We're Sweetening The Deal With</h3>
+        <h2>These 4 Amazing <span class="green">Free Gifts</span></h2>
+        <p>Get <strong>up to 81% Off</strong> the Mindflow Focus Coffee Starter Kit and receive</p>
+      </div>
+      <div class="lb-valuestack-grid">
+        <div class="lb-valuestack-img">
+          <img src="https://lifeboostcoffee.com/cdn/shop/files/Section_1_-_Hero_Image.jpg?v=1766085943&width=800" alt="Mindflow full kit">
+        </div>
+        <div>
+          <div class="lb-checklist-item"><div class="lb-checklist-left"><div class="lb-check"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><span class="lb-checklist-label product">1 Bag Mindflow Focus Coffee</span></div><span class="lb-checklist-value">$134.99</span></div>
+          <div class="lb-checklist-item"><div class="lb-checklist-left"><div class="lb-check"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><span class="lb-checklist-label">FREE Insured Shipping</span></div><span class="lb-checklist-value free"><span class="orig">$10.00</span>FREE</span></div>
+          <div class="lb-checklist-item"><div class="lb-checklist-left"><div class="lb-check"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><span class="lb-checklist-label">FREE Rechargeable Frother</span></div><span class="lb-checklist-value free"><span class="orig">$22.00</span>FREE</span></div>
+          <div class="lb-checklist-item"><div class="lb-checklist-left"><div class="lb-check"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><span class="lb-checklist-label">FREE Metal Scoop</span></div><span class="lb-checklist-value free"><span class="orig">$8.00</span>FREE</span></div>
+          <div class="lb-checklist-item"><div class="lb-checklist-left"><div class="lb-check"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><span class="lb-checklist-label">FREE Brain Builders Program</span></div><span class="lb-checklist-value free"><span class="orig">$30.00</span>FREE</span></div>
+          <div class="lb-checklist-item"><div class="lb-checklist-left"><div class="lb-check"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><span class="lb-checklist-label">FREE Habit Tracker App</span></div><span class="lb-checklist-value free"><span class="orig">$35.00</span>FREE</span></div>
+
+          <div class="lb-vs-price">
+            <span class="orig" id="lb-vs-orig">$214.97</span>
+            <span class="sale" id="lb-vs-sale">$64.97</span>
+          </div>
+          <p class="lb-vs-pct" id="lb-vs-pct">SAVE 70% TODAY</p>
+
+          <a href="#lb-buy" class="lb-cta" style="margin-top:16px;display:flex">
+            <span id="lb-vs-cta-text">GET STARTED — $64.97</span>
+            <span class="sub">LIMITED TIME SALE</span>
+          </a>
+          <div class="lb-vs-trust"><span>↩ 60-day returns</span><span>🚚 Free Shipping</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERSHIP -->
+  <section class="lb-partnership">
+    <div class="lb-container">
+      <div class="lb-partnership-header">
+        <h3>Teaming Up With</h3>
+        <h2>Game Changers</h2>
+      </div>
+      <div class="lb-partnership-grid">
+        <div class="lb-partnership-content">
+          <h3>Brain Builders Program</h3>
+          <p>The Brain Builders Program — combined with Mindflow — helps you build sustainable cognitive habits, focus routines, and mental performance rituals backed by neuroscience.</p>
+          <hr style="border:none;border-top:1px solid var(--cream)">
+          <p>Normally a $30 standalone course, now <strong>FREE</strong> for all Mindflow subscribers.</p>
+          <a href="#lb-buy" class="lb-partnership-cta">TRY IT NOW</a>
+          <p style="font-size:12px;color:var(--gray-5)">60-Day Money-Back Guarantee *</p>
+        </div>
+        <div class="lb-partnership-img">
+          <img src="https://lifeboostcoffee.com/cdn/shop/files/brain-builders-program.png?v=1766086699&width=600" alt="Brain Builders Program">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="lb-faq">
+    <div class="lb-container-narrow">
+      <div class="lb-faq-header">
+        <h3>Frequently Asked</h3>
+        <h2>Questions</h2>
+      </div>
+      <div id="lb-faq-list"></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="lb-final-cta">
+    <div class="lb-container-narrow">
+      <h3>Limited Time Offer</h3>
+      <h2>Start Your Mindflow<br>Journey Today</h2>
+      <p class="desc">Join 300,000+ customers who upgraded their morning with Mindflow.</p>
+      <a href="#lb-buy" class="lb-cta" style="display:inline-flex">
+        <span>TRY IT NOW ($24.99)</span>
+        <span class="sub">LIMITED TIME SALE</span>
+      </a>
+      <div class="lb-final-guarantee">
+        <div class="badge">60<br>DAYS</div>
+        <div class="text"><strong>60-Day Clarity Guarantee</strong><br>If you're not happy we will refund you, no questions asked.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST FOOTER -->
+  <div class="lb-trust">
+    <div class="lb-container">
+      <div class="lb-trust-grid">
+        <div class="lb-trust-item"><div class="icon">🎁</div><h4>100% Risk-Free</h4><p>Free Shipping on every order.</p></div>
+        <div class="lb-trust-item"><div class="icon">😊</div><h4>Happiness Guaranteed</h4><p>We stand behind our product with a promise of transparency and reliability, supported by scientific evidence.</p></div>
+        <div class="lb-trust-item"><div class="icon">💜</div><h4>Here For You</h4><p>We're with you every step of the way.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="lb-footer">
+    <div class="lb-container">
+      <div class="lb-footer-grid">
+        <div><div class="lb-footer-brand">LIFEBOOST</div><p style="font-size:12px;color:var(--gray-5);margin-top:8px;line-height:1.5">On a mission to make your morning smarter.</p></div>
+        <div class="lb-footer-col"><h4>Products</h4><ul><li><a href="#">Mindflow Focus Coffee</a></li><li><a href="#">Decaf</a></li><li><a href="#">Cold Brew</a></li><li><a href="#">Accessories</a></li></ul></div>
+        <div class="lb-footer-col"><h4>Learn</h4><ul><li><a href="#">About Us</a></li><li><a href="#">FAQ</a></li><li><a href="#">Ingredients</a></li><li><a href="#">Blog</a></li><li><a href="#">*Refund Terms Apply</a></li></ul></div>
+        <div class="lb-footer-col"><h4>Company</h4><ul><li><a href="#">Contact Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Ambassador Program</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+      </div>
+      <div class="lb-footer-legal">
+        †These statements have not been evaluated by the U.S. Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease or illness. © Lifeboost Coffee 2026. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  var slides = [
+    "https://lifeboostcoffee.com/cdn/shop/files/Section_1_-_Hero_Image.jpg?v=1766085943&width=800",
+    "https://lifeboostcoffee.com/cdn/shop/files/mindflow-3-pack.png?v=1770657157&width=600",
+    "https://lifeboostcoffee.com/cdn/shop/files/supplements_mindflow.png?v=1766174202&width=600",
+    "https://lifeboostcoffee.com/cdn/shop/files/mindflow-3bags-title.png?v=1770657989&width=800"
+  ];
+  var bundles = [
+    { id:"1bag", desc:"30 SERVINGS", price:"$24.99", orig:"$134.99", per:"$0.83/serving", pct:"81% OFF", variant:"REPLACE_1BAG_VARIANT_ID" },
+    { id:"3bag", desc:"60 SERVINGS", price:"$44.98", orig:"$174.98", per:"$0.75/serving", pct:"74% OFF", variant:"REPLACE_3BAG_VARIANT_ID" },
+    { id:"6bag", desc:"90 SERVINGS", price:"$64.97", orig:"$214.97", per:"$0.72/serving", pct:"70% OFF", variant:"REPLACE_6BAG_VARIANT_ID" }
+  ];
+  var reviews = [
+    { q:"FELT SO MUCH BETTER IN 5 DAYS", b:"Love this stuff so much. It tastes great and manages my focus symptoms really well. The frother is amazing. Delivery was also very fast!", n:"Michael G.", i:"MG" },
+    { q:"NO MORE AFTERNOON CRASH", b:"I can't imagine my morning without Mindflow now. My brain fog is completely gone and my energy levels are out of this world!", n:"Missy G.", i:"MG" },
+    { q:"THE BEST FOCUS COFFEE", b:"I gave Mindflow a try after reading about the benefits of nootropics. I absolutely LOVE it! I look forward to my cup every single morning now.", n:"Jamie S.", i:"JS" },
+    { q:"ENERGY ALL DAY!", b:"Far surpassed my expectations! From the great taste to the sustained energy. The free frother blends beautifully giving an elegant foam. I'm hooked!", n:"Jim P.", i:"JP" },
+    { q:"WAY BETTER THAN REGULAR COFFEE", b:"Love it!! Way better than my old coffee. Love that it's still coffee but so much healthier. Never jittery but always gives me a great boost.", n:"Becca D.", i:"BD" },
+    { q:"TASTES GREAT, NO JITTERS", b:"Tastes great, no jitters or acid reflux. I've tried other brands — they tasted horrible. This has a nice smooth texture that I loved.", n:"Rebecca W.", i:"RW" },
+    { q:"I QUIT REGULAR COFFEE FOR THIS!", b:"It's been almost seven weeks since the last time I had regular coffee. No more foggy brain or extreme crashes. I'm a customer for life!", n:"Ariel C.", i:"AC" },
+    { q:"FOCUS LIKE NEVER BEFORE!", b:"I am AMAZED at the difference I feel. The taste is amazing and the benefits are extraordinary. I have more energy and mental clarity than ever before!", n:"Jen S.", i:"JS" }
+  ];
+  var faqs = [
+    { q:"What are the ingredients and what do they do for me?", a:"Mindflow Focus Coffee contains five clean, functional ingredients: CognatiQ® (Coffee Fruit Extract) — clinically proven to increase BDNF by 143%, boosting memory and focus. Alpha-GPC — supports acetylcholine production for sharp mental clarity. Lion's Mane (100% Fruiting Body) — supports nerve regeneration and cognitive function. Chaga (100% Fruiting Body) — boosts immunity and recovery. ElectroPrime Electrolyte Blend — supports hydration and clean energy. No added sugar, sweeteners, soy, grains, or fillers." },
+    { q:"How much caffeine is in Mindflow?", a:"Mindflow contains ~50mg of natural caffeine per serving — about half a regular cup of coffee. Combined with nootropic compounds, you get smooth, jitter-free energy without the crash." },
+    { q:"What does it taste like?", a:"Like a delicious, rich cup of coffee with earthy depth. The instant format means no brewing mess, and the rechargeable frother creates a creamy, barista-quality foam in seconds. Hot or iced — both are incredible." },
+    { q:"Is Mindflow safe for pregnant or breastfeeding women?", a:"Many customers choose to drink Mindflow while pregnant or nursing after their doctor has reviewed the ingredients. We always recommend consulting your doctor first." },
+    { q:"How fast will I notice results?", a:"Many customers notice improved focus and energy within 30–60 minutes of their first cup. Cognitive benefits compound over time — most notice a meaningful difference within 5–7 days." },
+    { q:"How much can I drink per day?", a:"We generally recommend 1–2 cups per day. Having more just means more nootropics and adaptogens working for your brain." }
+  ];
+
+  var slide = 0, bundle = 2, revIdx = 0;
+
+  window.lbSlide = function(d) {
+    slide = Math.max(0, Math.min(slides.length-1, slide+d));
+    renderGallery();
+  };
+
+  function renderGallery() {
+    document.getElementById('lb-main-img').src = slides[slide];
+    document.getElementById('lb-slide-num').textContent = slide+1;
+    document.getElementById('lb-prev').disabled = slide===0;
+    document.getElementById('lb-next').disabled = slide===slides.length-1;
+    document.querySelectorAll('.lb-thumb').forEach(function(t,i){ t.classList.toggle('active',i===slide); });
+    document.querySelectorAll('.lb-dot').forEach(function(d,i){ d.classList.toggle('active',i===slide); });
+  }
+
+  function buildGallery() {
+    var thumbs = document.getElementById('lb-thumbs');
+    var dots = document.getElementById('lb-dots');
+    slides.forEach(function(src,i){
+      var t = document.createElement('div');
+      t.className = 'lb-thumb' + (i===slide?' active':'');
+      t.innerHTML = '<img src="'+src+'" alt="">';
+      t.onclick = function(){ slide=i; renderGallery(); };
+      thumbs.appendChild(t);
+      var d = document.createElement('button');
+      d.className = 'lb-dot' + (i===slide?' active':'');
+      d.onclick = function(){ slide=i; renderGallery(); };
+      dots.appendChild(d);
+    });
+  }
+
+  function renderBundles() {
+    var el = document.getElementById('lb-bundles');
+    el.innerHTML = '';
+    bundles.forEach(function(b,i){
+      var btn = document.createElement('div');
+      btn.className = 'lb-bundle' + (i===bundle?' active':'');
+      btn.innerHTML = '<p class="lb-bundle-desc">'+b.desc+'</p>';
+      btn.onclick = function(){ bundle=i; renderBundles(); updatePrice(); };
+      el.appendChild(btn);
+    });
+  }
+
+  function updatePrice() {
+    var b = bundles[bundle];
+    document.getElementById('lb-price').textContent = b.price;
+    document.getElementById('lb-orig').textContent = b.orig;
+    document.getElementById('lb-pct').textContent = b.pct+' TODAY';
+    document.getElementById('lb-per').textContent = 'Only '+b.per+'!';
+    document.getElementById('lb-cta-text').textContent = 'TRY IT NOW ('+b.price+')';
+    document.getElementById('lb-vs-orig').textContent = b.orig;
+    document.getElementById('lb-vs-sale').textContent = b.price;
+    document.getElementById('lb-vs-pct').textContent = 'SAVE '+b.pct+' TODAY';
+    document.getElementById('lb-vs-cta-text').textContent = 'GET STARTED — '+b.price;
+  }
+
+  window.lbAddToCart = function() {
+    var v = bundles[bundle].variant;
+    if(v.indexOf('REPLACE')===0){
+      alert('Update variant IDs in the script before going live.');
+      return;
+    }
+    fetch('/cart/add.js',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({items:[{id:parseInt(v),quantity:1}]})
+    }).then(function(){ window.location.href='/checkout'; })
+    .catch(function(e){ console.error('Cart error',e); });
+  };
+
+  window.lbReviewNav = function(d) {
+    revIdx = Math.max(0, Math.min(reviews.length-3, revIdx+d));
+    renderReviews();
+  };
+
+  function renderReviews() {
+    var grid = document.getElementById('lb-reviews-grid');
+    grid.innerHTML = '';
+    reviews.slice(revIdx, revIdx+3).forEach(function(r){
+      grid.innerHTML += '<div class="lb-review"><div class="lb-review-top"><div class="lb-review-avatar">'+r.i+'</div><div><p class="lb-review-name">'+r.n+'</p><p class="lb-review-verified">✓ Verified Purchase</p></div><div class="lb-review-stars">★★★★★</div></div><p class="lb-review-quote">"'+r.q+'"</p><p class="lb-review-body">'+r.b+'</p></div>';
+    });
+    document.getElementById('lb-rev-prev').disabled = revIdx===0;
+    document.getElementById('lb-rev-next').disabled = revIdx>=reviews.length-3;
+  }
+
+  function buildFAQ() {
+    var list = document.getElementById('lb-faq-list');
+    faqs.forEach(function(f,i){
+      var item = document.createElement('div');
+      item.className = 'lb-faq-item';
+      var btn = document.createElement('button');
+      btn.className = 'lb-faq-q' + (i===0?' open':'');
+      btn.innerHTML = '<span>'+f.q+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>';
+      var ans = document.createElement('div');
+      ans.className = 'lb-faq-a' + (i===0?' open':'');
+      ans.textContent = f.a;
+      btn.onclick = function(){
+        var isOpen = ans.classList.contains('open');
+        document.querySelectorAll('.lb-faq-q').forEach(function(q){ q.classList.remove('open'); });
+        document.querySelectorAll('.lb-faq-a').forEach(function(a){ a.classList.remove('open'); });
+        if(!isOpen){ btn.classList.add('open'); ans.classList.add('open'); }
+      };
+      item.appendChild(btn);
+      item.appendChild(ans);
+      list.appendChild(item);
+    });
+  }
+
+  if(window.innerWidth >= 1024) document.getElementById('lb-header-nav').style.display = 'block';
+
+  buildGallery();
+  renderBundles();
+  updatePrice();
+  renderReviews();
+  buildFAQ();
+})();
+</script>
+
+</body>
+</html>
